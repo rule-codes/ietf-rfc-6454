@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 6454",
-            targets: ["RFC 6454"]
+            name: "IETF RFC 6454",
+            targets: ["IETF RFC 6454"]
         )
     ],
     dependencies: [
@@ -24,7 +24,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 6454",
+            name: "IETF RFC 6454",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
@@ -32,9 +32,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 6454 Tests",
+            name: "IETF RFC 6454 Tests",
             dependencies: [
-                .target(name: "RFC 6454"),
+                .target(name: "IETF RFC 6454"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
             ]

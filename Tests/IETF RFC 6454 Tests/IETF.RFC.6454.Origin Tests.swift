@@ -1,5 +1,5 @@
+import IETF_RFC_6454
 import RFC_3986
-import RFC_6454
 import RFC_9110
 import Testing
 
