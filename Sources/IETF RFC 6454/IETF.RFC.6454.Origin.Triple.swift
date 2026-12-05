@@ -1,4 +1,4 @@
-public import RFC_3986
+public import IETF_RFC_3986
 
 extension IETF.RFC.`6454`.Origin {
 
@@ -20,7 +20,7 @@ extension IETF.RFC.`6454`.Origin {
         ) {
             self.scheme = scheme
             self.host = host
-            self.port = port ?? scheme.defaultPort.map { IETF.RFC.`3986`.URI.Port($0) }
+            self.port = port ?? scheme.defaultPort
         }
     }
 }
