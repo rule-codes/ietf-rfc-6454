@@ -2,15 +2,12 @@ public import IETF_RFC_3986
 
 extension IETF.RFC.`6454`.Origin {
 
-    /// A scheme/host/port triple (section 3.2), its port resolved to the scheme's default when
-    /// none is given (section 4), so `https://a.example` and `https://a.example:443` are one triple.
-    public struct Triple: Sendable, Hashable {
+    @frozen public struct Triple: Sendable, Hashable {
 
         public let scheme: IETF.RFC.`3986`.URI.Scheme
 
         public let host: IETF.RFC.`3986`.URI.Host
 
-        /// The port; `nil` only when none was given and the scheme has no default port.
         public let port: IETF.RFC.`3986`.URI.Port?
 
         public init(
@@ -27,8 +24,6 @@ extension IETF.RFC.`6454`.Origin {
 
 extension IETF.RFC.`6454`.Origin.Triple {
 
-    /// Reads a serialized triple (section 6.2): an RFC 3986 scheme, `://` and an authority with no
-    /// user information, and nothing more: no path, query or fragment.
     public init?(serialized text: some StringProtocol) {
         guard let mark = text.firstRange(of: "://") else { return nil }
         let rest = text[mark.upperBound...]
