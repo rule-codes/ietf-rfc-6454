@@ -2,7 +2,7 @@ public import IETF_RFC_3986
 
 extension IETF.RFC.`6454`.Origin {
 
-    @frozen public struct Triple: Sendable, Hashable {
+    @frozen public struct Triple: Hashable {
 
         public let scheme: IETF.RFC.`3986`.URI.Scheme
 

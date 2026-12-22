@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`6454` {
 
-    @frozen public enum Origin: Sendable, Hashable {
+    @frozen public enum Origin: Hashable {
 
         case triple(Triple)
 
