@@ -1,4 +1,5 @@
 public import IETF_RFC_3986
+import Standard_Library_Extensions
 
 extension IETF.RFC.`6454`.Origin {
 
@@ -25,7 +26,7 @@ extension IETF.RFC.`6454`.Origin {
 extension IETF.RFC.`6454`.Origin.Triple {
 
     public init?(serialized text: some StringProtocol) {
-        guard let mark = text.firstRange(of: "://") else { return nil }
+        guard let mark = text.range(of: "://") else { return nil }
         let rest = text[mark.upperBound...]
         guard !rest.isEmpty, !rest.contains("/"), !rest.contains("?"), !rest.contains("#") else { return nil }
         let scheme: IETF.RFC.`3986`.URI.Scheme
