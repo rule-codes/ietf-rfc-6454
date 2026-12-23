@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_3986
 import IETF_RFC_6454
 import IETF_RFC_9110
@@ -46,6 +47,13 @@ struct `Origin Tests` {
     @Test(arguments: ["", "  ", "https://a.example/path", "https://a.example https://b.example", "null null"])
     func `an Origin field that is no single origin is refused`(text: String) {
         #expect(IETF.RFC.`6454`.Origin(field: IETF.RFC.`9110`.Field.Value(unchecked: text)) == nil)
+    }
+
+    @Test
+    func `an Origin field that is not UTF-8 is refused`() {
+        let octets = Array("https://a.example".utf8) + [0xFF]
+        let field = IETF.RFC.`9110`.Field.Value(received: octets.map(Byte.init(bitPattern:)))
+        #expect(IETF.RFC.`6454`.Origin(field: field) == nil)
     }
 
     @Test

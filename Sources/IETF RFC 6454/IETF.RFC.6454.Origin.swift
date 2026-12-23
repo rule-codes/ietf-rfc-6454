@@ -24,7 +24,8 @@ extension IETF.RFC.`6454`.Origin {
     }
 
     public init?(field value: IETF.RFC.`9110`.Field.Value) {
-        let text = value.utf8
+        guard value.isText else { return nil }
+        let text = value.text.utf8
         let isWhitespace: (UInt8) -> Bool = { $0 == 0x20 || $0 == 0x09 }
         guard let start = text.firstIndex(where: { !isWhitespace($0) }),
             let end = text.lastIndex(where: { !isWhitespace($0) })
