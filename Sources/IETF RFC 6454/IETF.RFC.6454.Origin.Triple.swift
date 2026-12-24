@@ -41,7 +41,7 @@ extension IETF.RFC.`6454`.Origin.Triple {
         } catch {
             return nil
         }
-        guard authority.userinfo == nil else { return nil }
+        guard authority.userinfo == nil, authority.host != .registeredName(""), authority.unheldPort == nil else { return nil }
         self.init(scheme: scheme, host: authority.host, port: authority.port)
     }
 }

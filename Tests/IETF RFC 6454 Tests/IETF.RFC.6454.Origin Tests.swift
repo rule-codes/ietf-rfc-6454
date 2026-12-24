@@ -94,3 +94,10 @@ struct `Origin Tests` {
         #expect(IETF.RFC.`9110`.Field.Name.origin.rawValue == "Origin")
     }
 }
+
+extension `Origin Tests` {
+    @Test(arguments: ["https://:80", "https://rule.law:65536"])
+    func `an empty host and a port that Port cannot hold serialize no origin`(text: String) {
+        #expect(IETF.RFC.`6454`.Origin.Triple(serialized: text) == nil)
+    }
+}
