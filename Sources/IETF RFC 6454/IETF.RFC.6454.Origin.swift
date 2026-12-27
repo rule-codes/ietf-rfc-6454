@@ -25,14 +25,10 @@ extension IETF.RFC.`6454`.Origin {
 
     public init?(field value: IETF.RFC.`9110`.Field.Value) {
         guard value.isText else { return nil }
-        let text = value.text.utf8
         let isWhitespace: (UInt8) -> Bool = { $0 == 0x20 || $0 == 0x09 }
-        guard let start = text.firstIndex(where: { !isWhitespace($0) }),
-            let end = text.lastIndex(where: { !isWhitespace($0) })
-        else { return nil }
-        let trimmed = text[start...end]
-        guard !trimmed.contains(where: isWhitespace) else { return nil }
-        self.init(serialized: String(decoding: trimmed, as: UTF8.self))
+        let text = value.text.utf8.drop(while: isWhitespace)
+        guard text.drop(while: { !isWhitespace($0) }).allSatisfy(isWhitespace) else { return nil }
+        self.init(serialized: String(decoding: text.prefix { !isWhitespace($0) }, as: UTF8.self))
     }
 
     public func isSame(as other: Self) -> Bool {

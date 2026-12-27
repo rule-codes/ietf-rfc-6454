@@ -26,6 +26,8 @@ struct `Origin Tests` {
     @Test(arguments: [
         "rule.law", "https://rule.law/path", "https://rule.law/", "https://rule.law?q", "https://rule.law#f",
         "https://", "https://rule.law:99999", "://rule.law", "https://user@rule.law", "Null", "",
+        "https:rule.law", "https:/rule.law", "ht/tps://rule.law", "https:x://rule.law",
+        "https://[::1", "https://rule.law:port",
     ])
     func `text that serializes no origin is refused`(text: String) {
         #expect(IETF.RFC.`6454`.Origin(serialized: text) == nil)
@@ -40,11 +42,11 @@ struct `Origin Tests` {
     @Test
     func `an Origin field reads null, one origin and whitespace around it`() {
         #expect(IETF.RFC.`6454`.Origin(field: IETF.RFC.`9110`.Field.Value(unchecked: "null")) == .unique)
-        let spaced = IETF.RFC.`9110`.Field.Value(unchecked: " https://a.example\t")
+        let spaced = IETF.RFC.`9110`.Field.Value(unchecked: " \thttps://a.example\t ")
         #expect(IETF.RFC.`6454`.Origin(field: spaced) == IETF.RFC.`6454`.Origin(serialized: "https://a.example:443"))
     }
 
-    @Test(arguments: ["", "  ", "https://a.example/path", "https://a.example https://b.example", "null null"])
+    @Test(arguments: ["", "  ", "https://a.example/path", "https://a.example https://b.example", "null null", "https://a.example\tx"])
     func `an Origin field that is no single origin is refused`(text: String) {
         #expect(IETF.RFC.`6454`.Origin(field: IETF.RFC.`9110`.Field.Value(unchecked: text)) == nil)
     }

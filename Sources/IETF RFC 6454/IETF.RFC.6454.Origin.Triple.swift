@@ -26,13 +26,12 @@ extension IETF.RFC.`6454`.Origin {
 extension IETF.RFC.`6454`.Origin.Triple {
 
     public init?(serialized text: some StringProtocol) {
-        guard let mark = text.range(of: "://") else { return nil }
-        let rest = text[mark.upperBound...]
+        guard let rest = text.drop(while: { $0 != ":" }).removing(prefix: "://") else { return nil }
         guard !rest.isEmpty, !rest.contains("/"), !rest.contains("?"), !rest.contains("#") else { return nil }
         let scheme: IETF.RFC.`3986`.URI.Scheme
         let authority: IETF.RFC.`3986`.URI.Authority
         do throws(IETF.RFC.`3986`.URI.Scheme.Error) {
-            scheme = try IETF.RFC.`3986`.URI.Scheme(text[..<mark.lowerBound])
+            scheme = try IETF.RFC.`3986`.URI.Scheme(text.prefix { $0 != ":" })
         } catch {
             return nil
         }
